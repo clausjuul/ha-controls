@@ -230,6 +230,7 @@ export const styles = css`
   }
   .gl-name-text {
     min-width: 0;
+    font-size: 13px;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
