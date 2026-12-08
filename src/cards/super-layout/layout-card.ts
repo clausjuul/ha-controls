@@ -46,6 +46,11 @@ class SuperLayoutCard extends LitElement {
       configType = "hui-masonry-view";
     }
     this._layoutType = configType;
+
+    // Pixel Cat Card looks up through the DOM, shadow roots included, for an
+    // element with data-cat-world to roam in. Panel views are not one of the
+    // views it knows, so this lets a layout card be the world instead.
+    this.toggleAttribute("data-cat-world", config.cat_world === true);
   }
 
   async updated(changedProperties: PropertyValues) {

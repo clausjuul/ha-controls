@@ -310,8 +310,21 @@ class SuperLayoutCardEditor extends LitElement {
     },
   ];
 
+  _extrasSchema = [{ name: "cat_world", selector: { boolean: {} } }];
+
   setConfig(config: SuperLayoutCardConfig) {
     this._config = config;
+  }
+
+  _extrasValueChanged(ev: ValueChangedEvent<{ cat_world?: boolean }>) {
+    ev.stopPropagation();
+    const config = { ...this._config };
+    if (ev.detail.value?.cat_world) config.cat_world = true;
+    else delete config.cat_world;
+    this._config = config;
+    this.dispatchEvent(
+      new CustomEvent("config-changed", { detail: { config: this._config } })
+    );
   }
 
   async firstUpdated() {
@@ -478,6 +491,17 @@ class SuperLayoutCardEditor extends LitElement {
           .schema=${layoutSchema}
           .computeLabel=${this._computeLayoutLabel}
           @value-changed=${this._layoutValueChanged}
+        ></ha-form>
+      </div>
+
+      <div class="layout-section">
+        <h3 class="section-title">Extras</h3>
+        <ha-form
+          .hass=${this.hass}
+          .data=${{ cat_world: this._config.cat_world === true }}
+          .schema=${this._extrasSchema}
+          .computeLabel=${() => "Pixel Cat world (cats roam inside this card)"}
+          @value-changed=${this._extrasValueChanged}
         ></ha-form>
       </div>
     `;
