@@ -332,6 +332,21 @@ They keep their original type names, so existing dashboards work unchanged:
 
 Remove the old `super-layout-card.js` resource once you use this bundle.
 
+### Pixel Cat world
+
+Pixel Cat Card cats only roam inside a sections or masonry view, or inside an
+element marked `data-cat-world`. In a panel view, set `cat_world: true` on the
+`super-layout-card` to make it the cats' world. The cats then walk on the cards
+inside it, nested layouts included. It is off by default. In the editor it is
+under **Layout → Extras**.
+
+```yaml
+type: custom:super-layout-card
+layout_type: grid
+cat_world: true
+cards: [...]
+```
+
 ## Development
 
 ```bash

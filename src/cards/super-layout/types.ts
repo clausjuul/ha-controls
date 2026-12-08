@@ -101,6 +101,8 @@ export interface SuperLayoutCardConfig {
   layout?: LayoutOptions;
   layout_options?: LayoutOptions; // legacy
   style?: Record<string, string>;
+  /** Marks the card as a Pixel Cat Card world (sets data-cat-world). */
+  cat_world?: boolean;
 }
 
 export interface ScrollAreaConfig {
